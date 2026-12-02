@@ -86,13 +86,22 @@ function renderBusiness(m, prev) {
       <div class="card-value">${value}</div>
       <div class="card-delta ${d.cls}">${d.str}</div>
     </div>`;
-  const v = (x, fmt) => has(x) ? fmt(x) : '<span class="na">no data</span>';
+  /* business.pending: the clinic hasn't sent this month's figure yet. Show an obvious
+     "coming soon" box instead of a bare "no data", plus the note saying why. */
+  const v = (x, fmt) => has(x) ? fmt(x)
+    : (b.pending ? '<span class="na pending">Waiting on clinic</span>' : '<span class="na">no data</span>');
 
+  /* Only show the figures the clinic actually supplies. A clinic that sends new
+     patients alone gets one tile, not one tile and three "no data" boxes. */
+  const tiles = [
+    ['Appointments',      b.appointments,      pb && pb.appointments,      num,  true],
+    ['New patients',      b.new_patients,      pb && pb.new_patients,      num,  true],
+    ['Patients from ads', b.patients_from_ads, pb && pb.patients_from_ads, num,  true],
+    ['Cost per patient',  cpp,                 pcpp,                       aud2, false],
+  ].filter(t => has(t[1]) || has(t[2]));
+  if (!tiles.length) { if (wrap) wrap.style.display = 'none'; el.innerHTML = ''; return; }
   let out = '<div class="card-row">' +
-    c('Appointments',    v(b.appointments,      num), delta(b.appointments,      pb && pb.appointments,      true)) +
-    c('New patients',    v(b.new_patients,      num), delta(b.new_patients,      pb && pb.new_patients,      true)) +
-    c('Patients from ads', v(b.patients_from_ads, num), delta(b.patients_from_ads, pb && pb.patients_from_ads, true)) +
-    c('Cost per patient', v(cpp, aud2),               delta(cpp, pcpp, false)) +
+    tiles.map(t => c(t[0], v(t[1], t[3]), delta(t[1], t[2], t[4]))).join('') +
     '</div>';
 
   /* estimated return — only when the clinic has given us a customer value */
@@ -103,6 +112,7 @@ function renderBusiness(m, prev) {
       average customer value of ${aud(b.avg_customer_value)}${has(spend)
         ? `, against ${aud(spend)} of ad spend` : ''}.</div>`;
   }
+  if (b.pending) out += `<div class="pending-note">${b.pending}</div>`;
   out += '<div class="source-note">Supplied by the clinic — not measurable from the ad platforms.</div>';
   el.innerHTML = out;
 }

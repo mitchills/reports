@@ -260,3 +260,7 @@ h1::after { content:""; display:block; width:36px; height:2px;
 
 .kw-seen { display:block; color:var(--faint); font-weight:400; font-size:.85em; }
 .tag-avg { background:var(--chip,#eceff3); color:var(--faint); font-weight:500; }
+
+/* Clinic figure not supplied yet (business.pending) — make the gap obvious, not a quiet "no data". */
+.na.pending { color:var(--warn,#B07D2B); font-weight:600; font-size:15px; }
+.pending-note { margin:12px 2px 0; padding:10px 14px; border-radius:10px; background:#FBF3E4; color:#7A5A1E; font-size:13.5px; }
