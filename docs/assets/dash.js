@@ -23,7 +23,7 @@ function delta(curr, prev, higherIsBetter) {
   if (!has(curr) || !has(prev) || prev === 0) return { cls:'delta-flat', str:'—' };
   const d = (curr - prev) / prev;
   const str = (d >= 0 ? '↑ +' : '↓ ') + Math.round(Math.abs(d) * 100) + '%';
-  if (Math.abs(d) < 0.005)      return { cls:'delta-flat', str:'—' };
+  if (Math.abs(d) < 0.005)      return { cls:'delta-flat', str:'→ 0%' };
   if (higherIsBetter === null)  return { cls:'delta-flat', str };
   if (d > 0) return { cls: higherIsBetter ? 'delta-up'   : 'delta-cost-up',   str };
              return { cls: higherIsBetter ? 'delta-down' : 'delta-cost-down', str };
