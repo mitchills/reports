@@ -133,6 +133,26 @@ function renderPaid(m, prev) {
   };
   const t = tot(g, mt), pt = tot(pg, pm);
 
+  /* OPT-IN (top-level `conversion_types_nested: true`): show each platform's
+     `conversions_by_type` as a "made up of" line directly under that platform's pill,
+     so the types read as PART of the platform's number rather than extras on top.
+     Only for a platform whose types reconcile to its own conversions total. */
+  const nestTypes = !!(DATA && DATA.conversion_types_nested);
+  const ownTypes = p => {
+    const bt = p && p.conversions_by_type;
+    if (!bt) return null;
+    const ks = Object.keys(bt).filter(k => has(bt[k]));
+    if (!ks.length || !has(p.conversions)) return null;
+    return Math.abs(ks.reduce((n, k) => n + bt[k], 0) - p.conversions) < 0.01 ? ks : null;
+  };
+  const nestedTypes = p => {
+    if (!nestTypes) return '';
+    const ks = ownTypes(p);
+    if (!ks) return '';
+    return `<div style="margin:-2px 0 4px 14px;padding-left:10px;border-left:2px solid var(--line, #e4e1d8);font-size:12.5px;color:var(--muted)">` +
+      `made up of ${ks.map(k => `<b style="color:var(--ink);font-weight:600">${num(p.conversions_by_type[k])}</b> ${k.toLowerCase()}`).join(' · ')}</div>`;
+  };
+
   /* one big card: total value + delta, split pills underneath */
   const card = (label, key, fmt, better, extra, pills2) => {
     const val = t && t[key];
@@ -141,8 +161,8 @@ function renderPaid(m, prev) {
        THAT platform moved. The card total alone hides an offsetting split — Meta up
        and Google down can net to "flat", which reads as nothing happening. */
     const split = [
-      { name:'Google', v: g  && g[key],  p: pg && pg[key] },
-      { name:'Meta',   v: mt && mt[key], p: pm && pm[key] }
+      { name:'Google', v: g  && g[key],  p: pg && pg[key], src: g  },
+      { name:'Meta',   v: mt && mt[key], p: pm && pm[key], src: mt }
     ].filter(s => has(s.v));
     return `<div class="card">
       <div class="card-label">${label}</div>
@@ -153,9 +173,9 @@ function renderPaid(m, prev) {
         const real = sd.str && sd.str !== '—';
         return `<span class="split-pill"><b>${fmt(s.v)}</b> ${s.name}` +
                (real ? `<i class="split-delta ${sd.cls}">${sd.str}</i>` : '') +
-               '</span>';
+               '</span>' + (key === 'conversions' ? nestedTypes(s.src) : '');
       }).join('')}</div>
-      ${pills2 || ''}
+      ${nestTypes && key === 'conversions' ? '' : (pills2 || '')}
     </div>`;
   };
 
