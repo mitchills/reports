@@ -188,7 +188,12 @@ function renderPaid(m, prev) {
     card('Conversions',         'conversions', num,  true,  '', typePills()) +
     card('Cost per conversion', 'cpa',         aud2, false, targetTag) +
     card('Spend',               'spend',       aud,  null)  +
-    '</div>' + campaignTypesTable(m, prev) + servicesTable(m, prev);
+    '</div>' +
+    /* Optional plain-English line under the paid cards, set per month as
+       `paid_note` in that client's data.json. Same contract as `organic_note`:
+       opt-in, absent everywhere else, and never a cause we haven't verified. */
+    (m.paid_note ? `<div class="table-note">${m.paid_note}</div>` : '') +
+    campaignTypesTable(m, prev) + servicesTable(m, prev);
 }
 
 /* Optional breakdown inside the Paid Advertising card (DATA month key `campaign_types`:
