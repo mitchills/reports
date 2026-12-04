@@ -1062,6 +1062,29 @@ function renderSearchTerms(m, prev) {
    as the exact string Meta displays and `change` is Meta's own % vs the previous 30 days.
    Never rebuild a precise number from a rounded one. The website row is GA4 Organic
    Social and compares against last month's social.website like every other block. ─── */
+/* Optional one-off "spotlight" panel, e.g. a TV campaign's effect on traffic.
+   m.spotlight = {title, intro, columns:[...], rows:[[label, v1, v2...]], note}.
+   Only renders when the month carries it AND the client's shell has #spotlight-section,
+   so every other client is untouched. Values are printed as given (pre-formatted). */
+function renderSpotlight(m) {
+  const wrap = document.getElementById('spotlight-section');
+  const el   = document.getElementById('spotlight');
+  if (!wrap || !el) return;
+  const s = m.spotlight;
+  if (!s) { wrap.style.display = 'none'; el.innerHTML = ''; return; }
+  wrap.style.display = '';
+  const lbl = wrap.querySelector('.section-label');
+  if (lbl && s.title) lbl.textContent = s.title;
+  const cols = s.columns || [];
+  el.innerHTML = (s.intro ? `<div class="table-note" style="margin-top:0">${s.intro}</div>` : '') +
+    (s.rows && s.rows.length ?
+      '<table class="tbl"><thead><tr>' + cols.map((c, i) => `<th${i ? ' class="r"' : ''}>${c}</th>`).join('') +
+      '</tr></thead><tbody>' + s.rows.map(r => '<tr>' +
+        r.map((v, i) => `<td${i ? ' class="r"' : ''}>${typeof v === 'number' ? num(v) : v}</td>`).join('') +
+      '</tr>').join('') + '</tbody></table>' : '') +
+    (s.note ? `<div class="table-note">${s.note}</div>` : '');
+}
+
 function renderSocial(m, prev) {
   const wrap = document.getElementById('social-section');
   const el   = document.getElementById('social');
@@ -1277,6 +1300,7 @@ function setMonth(key) {
   renderMaps(m, prev);
   renderSearchTerms(m, prev);
   renderSocial(m, prev);
+  renderSpotlight(m);
   renderFunnel(m);
   const hlWrap = document.getElementById('highlights-section');
   if (hlWrap) hlWrap.style.display = (m.highlights && m.highlights.length) ? '' : 'none';
