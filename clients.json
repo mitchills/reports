@@ -25,6 +25,7 @@
     { "slug": "redlands",         "client": "Redlands Dental",              "seo": true  },
     { "slug": "regenhealth",      "client": "Regen Health",                 "seo": true  },
     { "slug": "scdc",             "client": "South Coast Denture Clinic",   "seo": true  },
+    { "slug": "seaview",          "client": "Seaview Health Group",         "seo": false },
     { "slug": "shar",             "client": "Southern Highlands Rehab",     "seo": true  },
     { "slug": "simsteel",         "client": "Simonidis Steel",              "seo": true  },
     { "slug": "sna",              "client": "Sports Nutrition Association", "seo": true  },

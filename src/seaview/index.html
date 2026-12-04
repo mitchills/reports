@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ?v= is a cache-buster. dash.css/dash.js are shared across every client, so a
+       browser holding an old copy shows a stale design. Bump v on both links after
+       any change to the shared assets, then re-run `make encrypt`. -->
+  <link rel="stylesheet" href="../assets/dash.css?v=9">
+</head>
+<body>
+<div class="wrap">
+
+  <h1 id="client-name">Loading…</h1>
+  <p class="subtitle">Performance Dashboard</p>
+
+  <div class="toggle" id="month-toggle"></div>
+
+  <!-- shown only before the client's first report has been run -->
+  <div id="awaiting" style="display:none"></div>
+
+  <div id="dash-body">
+
+  <div id="summary"></div>
+
+  <div id="business-section">
+    <div class="section-label">Business Results</div>
+    <div class="panel"><div id="business"></div></div>
+  </div>
+
+  <div id="highlights-section">
+    <div class="section-label">Highlights</div>
+    <div class="panel"><div id="highlights"></div></div>
+  </div>
+
+
+  <div id="funnel-section">
+    <div class="section-label">Booking Funnel</div>
+    <div class="fn-note" id="funnel-note"></div>
+    <div class="panel"><div id="funnel"></div></div>
+  </div>
+
+  <div class="section-label">Paid Advertising</div>
+  <div class="panel"><div id="paid"></div></div>
+
+  <div id="seo-section">
+    <div class="section-label">SEO</div>
+    <div class="panel"><div id="organic"></div></div>
+  </div>
+
+  <div id="maps-section">
+    <div class="section-label">Google Maps</div>
+    <div class="panel"><div id="maps"></div></div>
+  </div>
+
+  <div class="section-label">Website</div>
+
+  <div class="sub-label">Traffic</div>
+  <div class="panel"><div id="site-traffic"></div></div>
+
+  <div id="site-conv-block">
+    <div class="sub-label">Conversions</div>
+    <div class="panel"><div id="site-conversions"></div></div>
+  </div>
+
+  <div id="site-pages-block">
+    <div class="sub-label">Top Pages</div>
+    <div class="panel"><div id="site-pages"></div></div>
+  </div>
+
+  <div id="rankings-section">
+    <div class="section-label">Keyword Rankings</div>
+    <div class="panel"><div id="rankings"></div></div>
+  </div>
+
+  <div class="section-label">Work Completed</div>
+  <div class="panel"><div id="completed"></div></div>
+
+  </div><!-- /dash-body -->
+
+  <p class="foot" id="foot"></p>
+
+</div>
+<script src="../assets/dash.js?v=9"></script>
+</body>
+</html>
