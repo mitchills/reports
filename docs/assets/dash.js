@@ -1092,9 +1092,13 @@ function renderSocial(m, prev) {
   const s = m.social;
   if (!s || (!(s.platforms || []).length && !s.website)) { wrap.style.display = 'none'; el.innerHTML = ''; return; }
   wrap.style.display = '';
+  /* s.neutral_changes: show Meta's arrows in grey, for a month compared against a
+     spike where a context note carries the story (Gunnebah Nov 26). Opt-in per month. */
+  const up = s.neutral_changes ? 'delta-flat' : 'delta-up';
+  const dn = s.neutral_changes ? 'delta-flat' : 'delta-down';
   const chg = c => !has(c) ? { cls:'delta-flat', str:'' }
-    : c > 0 ? { cls:'delta-up',   str:'↑ +' + c + '%' }
-    : c < 0 ? { cls:'delta-down', str:'↓ ' + Math.abs(c) + '%' }
+    : c > 0 ? { cls:up, str:'↑ +' + c + '%' }
+    : c < 0 ? { cls:dn, str:'↓ ' + Math.abs(c) + '%' }
             : { cls:'delta-flat', str:'—' };
   let out = '';
   (s.platforms || []).forEach(pl => {
@@ -1104,13 +1108,14 @@ function renderSocial(m, prev) {
       (pl.metrics || []).map(x => kpiHTML(x.label, x.value, chg(x.change))).join('') + '</div>';
   });
   const w = s.website, pw = prev && prev.social && prev.social.website;
+  const hib = s.neutral_changes ? null : true;
   if (w) {
     out += '<div class="table-note"><strong>Website visits from social</strong></div>' +
       '<div class="kpi-row strip">' +
-      kpiHTML('Visits', has(w.sessions) ? num(w.sessions) : '—', delta(w.sessions, pw && pw.sessions, true)) +
-      kpiHTML('From Facebook', has(w.facebook) ? num(w.facebook) : '—', delta(w.facebook, pw && pw.facebook, true)) +
-      kpiHTML('From Instagram', has(w.instagram) ? num(w.instagram) : '—', delta(w.instagram, pw && pw.instagram, true)) +
-      kpiHTML('Enquiries', has(w.conversions) ? num(w.conversions) : '—', delta(w.conversions, pw && pw.conversions, true)) +
+      kpiHTML('Visits', has(w.sessions) ? num(w.sessions) : '—', delta(w.sessions, pw && pw.sessions, hib)) +
+      kpiHTML('From Facebook', has(w.facebook) ? num(w.facebook) : '—', delta(w.facebook, pw && pw.facebook, hib)) +
+      kpiHTML('From Instagram', has(w.instagram) ? num(w.instagram) : '—', delta(w.instagram, pw && pw.instagram, hib)) +
+      kpiHTML('Enquiries', has(w.conversions) ? num(w.conversions) : '—', delta(w.conversions, pw && pw.conversions, hib)) +
       '</div>';
   }
   if (s.note) out += `<div class="table-note">${s.note}</div>`;
